@@ -1,5 +1,5 @@
-const { useEffect, useRef, useState, Fragment } = dc;
-const { h } = dc.preact;
+const { useEffect, useRef, useState } = dc;
+const { h, Fragment } = dc.preact;
 
 // Load subcomponents
 const { ThreatMatrixDashboard } = await dc.require(dc.resolvePath("DATACORE LIMITATIONS/src/components/ThreatMatrixDashboard.jsx"));
@@ -318,9 +318,27 @@ function AetheriumAuditView({ folderPath }) {
                 width: "100%", height: "100%", zIndex: "9998",
                 overflow: "auto"
             });
+
+            // Hide Obsidian's status-bar and view-footer in full tab mode
+            const styleId = `full-tab-styles-${uniqueWrapperClass}`;
+            let styleEl = document.getElementById(styleId);
+            if (!styleEl) {
+                styleEl = document.createElement('style');
+                styleEl.id = styleId;
+                styleEl.innerHTML = `
+                    .status-bar { display: none !important; }
+                    .view-footer { display: none !important; }
+                    .workspace-leaf-content { overflow: hidden !important; }
+                `;
+                document.head.appendChild(styleEl);
+            }
         }
 
         return () => {
+            const styleId = `full-tab-styles-${uniqueWrapperClass}`;
+            const styleEl = document.getElementById(styleId);
+            if (styleEl) styleEl.remove();
+
             if (!stateRefs.originalParent) return;
             if (stateRefs.placeholder?.parentNode) {
                 stateRefs.placeholder.parentNode.replaceChild(container, stateRefs.placeholder);

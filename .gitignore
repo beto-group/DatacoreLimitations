@@ -1,0 +1,6 @@
+# Ignore system metadata files
+.DS_Store
+
+# Ignore settings and daemon activity logs
+data/mcp_commands.json
+data/mcp_activity.json

@@ -1,4 +1,3 @@
-const { h } = dc.preact;
 
 function TestResult({ name, status, info, isExpanded, onToggle, theme }) {
     const bgColor = status.color + '22';

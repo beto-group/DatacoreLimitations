@@ -1,5 +1,4 @@
-const { useState, Fragment } = dc;
-const { h } = dc.preact;
+const { useState } = dc;
 
 function ObjectExplorer({ rootObjects, theme }) {
     const [expandedPaths, setExpandedPaths] = useState({});

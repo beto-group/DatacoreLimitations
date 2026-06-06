@@ -1,4 +1,3 @@
-const { h } = dc.preact;
 
 function ThreatMatrixDashboard({ data, theme }) {
     if (!data) return null;

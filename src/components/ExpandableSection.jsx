@@ -1,4 +1,3 @@
-const { h } = dc.preact;
 
 function ExpandableSection({ title, icon, isExpanded, onToggle, children, theme }) {
     const styles = {

@@ -5,6 +5,8 @@ type: DatacoreEntry
 ---
 
 ```datacorejsx
-const { View } = await dc.require(dc.resolvePath("DATACORE LIMITATIONS/src/index.jsx"));
-return await View({ folderPath: dc.resolvePath("DATACORE LIMITATIONS") });
+const activeFile = dc.resolvePath("DATACORE LIMITATIONS");
+const folderPath = activeFile.substring(0, activeFile.lastIndexOf('/'));
+const { View } = await dc.require(folderPath + "/src/index.jsx");
+return await View({ folderPath });
 ```
